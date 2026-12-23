@@ -323,8 +323,8 @@ suite("preserve block comments", () => {
 		});
 	}
 
-	test("any block comment", () => {
-		fc.assert(
+	test("any block comment", async () => {
+		await fc.assert(
 			fc.property(arb.codeWithComment("block"), ({ code, comment }) => {
 				const stripped = strip(code, options);
 				assert.ok(stripped.includes(comment.trim()));
@@ -332,8 +332,8 @@ suite("preserve block comments", () => {
 		);
 	});
 
-	test("any line comment", () => {
-		fc.assert(
+	test("any line comment", async () => {
+		await fc.assert(
 			fc.property(arb.codeWithComment("line"), ({ code, comment }) => {
 				const stripped = strip(code, options);
 				assert.ok(!stripped.includes(comment));
@@ -459,8 +459,8 @@ suite("preserve JSDoc comments", () => {
 		});
 	}
 
-	test("any JSDoc comment", () => {
-		fc.assert(
+	test("any JSDoc comment", async () => {
+		await fc.assert(
 			fc.property(arb.codeWithComment("jsdoc"), ({ code, comment }) => {
 				const stripped = strip(code, options);
 				assert.ok(stripped.includes(comment.trim()));
@@ -468,8 +468,8 @@ suite("preserve JSDoc comments", () => {
 		);
 	});
 
-	test("any (non-JSDoc) block comment", () => {
-		fc.assert(
+	test("any (non-JSDoc) block comment", async () => {
+		await fc.assert(
 			fc.property(arb.codeWithComment("non-jsdoc"), ({ code, comment }) => {
 				const stripped = strip(code, options);
 				assert.ok(!stripped.includes(comment));
@@ -477,8 +477,8 @@ suite("preserve JSDoc comments", () => {
 		);
 	});
 
-	test("any line comment", () => {
-		fc.assert(
+	test("any line comment", async () => {
+		await fc.assert(
 			fc.property(arb.codeWithComment("line"), ({ code, comment }) => {
 				const stripped = strip(code, options);
 				assert.ok(!stripped.includes(comment));
@@ -761,8 +761,8 @@ suite("preserve license header comments", () => {
 		});
 	}
 
-	test("any license header", () => {
-		fc.assert(
+	test("any license header", async () => {
+		await fc.assert(
 			fc.property(
 				arb.codeWithComment("license header"),
 				({ code, comment }) => {
@@ -773,8 +773,8 @@ suite("preserve license header comments", () => {
 		);
 	});
 
-	test("any non-license header comment", () => {
-		fc.assert(
+	test("any non-license header comment", async () => {
+		await fc.assert(
 			fc.property(
 				arb.codeWithComment("non-license header"),
 				({ code, comment }) => {
@@ -894,8 +894,8 @@ suite("preserve line comments", () => {
 		});
 	}
 
-	test("any line comment", () => {
-		fc.assert(
+	test("any line comment", async () => {
+		await fc.assert(
 			fc.property(arb.codeWithComment("line"), ({ code, comment }) => {
 				const stripped = strip(code, options);
 				assert.ok(stripped.includes(comment.trim()));
@@ -903,8 +903,8 @@ suite("preserve line comments", () => {
 		);
 	});
 
-	test("any block comment", () => {
-		fc.assert(
+	test("any block comment", async () => {
+		await fc.assert(
 			fc.property(arb.codeWithComment("block"), ({ code, comment }) => {
 				const stripped = strip(code, options);
 				assert.ok(!stripped.includes(comment));
@@ -1138,8 +1138,8 @@ suite("preserve protected comments", () => {
 		});
 	}
 
-	test("any protected comment", () => {
-		fc.assert(
+	test("any protected comment", async () => {
+		await fc.assert(
 			fc.property(
 				arb.codeWithComment("protected"),
 				({ code, comment, pre, post }) => {
@@ -1153,8 +1153,8 @@ suite("preserve protected comments", () => {
 		);
 	});
 
-	test("any non-protected comment", () => {
-		fc.assert(
+	test("any non-protected comment", async () => {
+		await fc.assert(
 			fc.property(arb.codeWithComment("non-protected"), ({ code, comment }) => {
 				const stripped = strip(code, options);
 				assert.ok(!stripped.includes(comment));
@@ -1266,8 +1266,8 @@ suite("preserve sourcemap comments", () => {
 		});
 	}
 
-	test("any sourcemap comment", () => {
-		fc.assert(
+	test("any sourcemap comment", async () => {
+		await fc.assert(
 			fc.property(
 				arb.codeWithComment("sourcemap"),
 				({ code, comment, pre, post }) => {
@@ -1281,8 +1281,8 @@ suite("preserve sourcemap comments", () => {
 		);
 	});
 
-	test("any non-sourcemap comment", () => {
-		fc.assert(
+	test("any non-sourcemap comment", async () => {
+		await fc.assert(
 			fc.property(arb.codeWithComment("non-sourcemap"), ({ code, comment }) => {
 				const stripped = strip(code, options);
 				assert.ok(!stripped.includes(comment));
@@ -1405,8 +1405,8 @@ suite("preserve SPDX ID comments", () => {
 		});
 	}
 
-	test("any SPDX short-form identifier", () => {
-		fc.assert(
+	test("any SPDX short-form identifier", async () => {
+		await fc.assert(
 			fc.property(
 				arb.codeWithComment("spdx"),
 				({ code, comment, pre, post }) => {
@@ -1420,8 +1420,8 @@ suite("preserve SPDX ID comments", () => {
 		);
 	});
 
-	test("any non-SPDX short-form identifier comment", () => {
-		fc.assert(
+	test("any non-SPDX short-form identifier comment", async () => {
+		await fc.assert(
 			fc.property(arb.codeWithComment("non-spdx"), ({ code, comment }) => {
 				const stripped = strip(code, options);
 				assert.ok(!stripped.includes(comment));
@@ -1430,18 +1430,18 @@ suite("preserve SPDX ID comments", () => {
 	});
 });
 
-test("input-output length", () => {
+test("input-output length", async () => {
 	const options = baseOptions;
 
-	fc.assert(
+	await fc.assert(
 		fc.property(arb.codeWithComment(), ({ code }) => {
 			assert.ok(strip(code, options).length < code.length);
 		}),
 	);
 });
 
-test("idempotent", () => {
-	fc.assert(
+test("idempotent", async () => {
+	await fc.assert(
 		fc.property(arb.codeWithComment(), ({ code, options }) => {
 			const got = strip(code, options);
 			const want = strip(got, options);
@@ -1450,8 +1450,8 @@ test("idempotent", () => {
 	);
 });
 
-test("syntax", () => {
-	fc.assert(
+test("syntax", async () => {
+	await fc.assert(
 		fc.property(arb.codeWithComment(), ({ code, options }) => {
 			try {
 				acorn.parse(code, { ecmaVersion: "latest" });
