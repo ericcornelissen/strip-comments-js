@@ -15,14 +15,16 @@ for (const config of configArray) {
 		const plugin = config.plugins[pluginName];
 		for (const ruleName in plugin.rules) {
 			const rule = plugin.rules[ruleName];
-			if (!rule?.meta?.deprecated) {
-				const ruleId = pluginName ? `${pluginName}/${ruleName}` : ruleName;
-				all.add(ruleId);
+			if (rule?.meta?.deprecated) {
+				continue;
+			}
 
-				const link = rule?.meta?.docs?.url;
-				if (link) {
-					links.set(ruleId, link);
-				}
+			const ruleId = pluginName ? `${pluginName}/${ruleName}` : ruleName;
+			all.add(ruleId);
+
+			const documentation = rule?.meta?.docs?.url;
+			if (documentation) {
+				links.set(ruleId, documentation);
 			}
 		}
 	}
@@ -37,8 +39,9 @@ if (unconfigured.size > 0) {
 	for (const rule of unconfigured) {
 		const text = `'${rule}'`;
 		const link = links.has(rule) ? `(<${links.get(rule)}>)` : "";
-		console.log(text, link);
+		console.log(`${text} ${link}`);
 	}
+
 	console.log("");
 	console.log(
 		unconfigured.size,
@@ -47,6 +50,26 @@ if (unconfigured.size > 0) {
 	);
 
 	process.exit(1);
-} else {
-	console.log("No problems detected");
 }
+
+const overconfigured = configured
+	.difference(all)
+	.keys()
+	.filter((rule) => rule.includes("/"))
+	.toArray();
+if (overconfigured.length > 0) {
+	for (const rule of overconfigured) {
+		console.log(`'${rule}'`);
+	}
+
+	console.log("");
+	console.log(
+		overconfigured.length,
+		"rule(s) configured but not found.",
+		"Remove each of them.",
+	);
+
+	process.exit(1);
+}
+
+console.log("No problems detected");
