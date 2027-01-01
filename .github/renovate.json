@@ -1,0 +1,27 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "addLabels": ["ci/cd"],
+      "schedule": "* 0-4 * * 1-5",
+      "minimumReleaseAge": "7 days",
+      "prConcurrentLimit": 1
+    },
+    {
+      "matchManagers": ["npm"],
+      "schedule": "* 0-4 * * 1-5",
+      "minimumReleaseAge": "7 days",
+      "prConcurrentLimit": 1
+    },
+    {
+      "matchManagers": ["nvm"],
+      "enabled": false
+    },
+    {
+      "groupName": "@stryker-mutator",
+      "matchPackageNames": ["@stryker-mutator/*"]
+    }
+  ]
+}
